@@ -1,0 +1,28 @@
+{
+  "openDevTools": true,
+  "openAppMenu": false,
+  "tray": false,
+  "windowsOption": {
+    "title": "Webman Admin",
+    "width": 980,
+    "height": 650,
+    "minWidth": 400,
+    "minHeight": 300,
+    "icon": "logo.png"
+  },
+  "logger": {
+    "level": "ERROR",
+    "rotator": "day",
+    "appLogName": "app.log",
+    "coreLogName": "ee-core.log",
+    "errorLogName": "error.log"
+  },
+  "webman": {
+    "enable": true,
+    "hostname": "localhost",
+    "phpPath": "php/php8.3.exe",
+    "port": 8787,
+    "projectPath": "webman",
+    "stdioIgnore": false
+  }
+}

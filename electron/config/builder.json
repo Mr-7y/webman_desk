@@ -1,0 +1,65 @@
+{
+  "productName": "webman-admin-electron",
+  "appId": "com.webman-admin-electron.ee",
+  "copyright": "© 2025 ace hua Technology Co., Ltd.",
+  "directories": {
+    "output": "out"
+  },
+  "asar": true,
+  "files": [
+    "**/*",
+    "!frontend/",
+    "!run/",
+    "!logs/",
+    "!data/",
+    "!electron/addon/autoUpdater/",
+    "!electron/addon/chromeExtension/",
+    "!electron/addon/javaServer/",
+    "!electron/addon/tray/",
+    "!publicbak/"
+  ],
+  "extraResources": [
+    {
+      "from": "build/extraResources/",
+      "to": "extraResources"
+    },
+    {
+      "from": "setting.json",
+      "to": "../setting.json"
+    }
+  ],
+  "nsis": {
+    "oneClick": false,
+    "allowElevation": true,
+    "allowToChangeInstallationDirectory": true,
+    "installerIcon": "build/icons/icon.ico",
+    "uninstallerIcon": "build/icons/icon.ico",
+    "installerHeaderIcon": "build/icons/icon.ico",
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "webman-admin-electron"
+  },
+  "mac": {
+    "icon": "build/icons/icon.icns",
+    "artifactName": "${productName}-${os}-${version}-${arch}.${ext}",
+    "darkModeSupport": true,
+    "hardenedRuntime": false
+  },
+  "win": {
+    "icon": "build/icons/icon.ico",
+    "artifactName": "${productName}-${os}-${version}-${arch}.${ext}",
+    "target": [
+      {
+        "target": "nsis"
+      }
+    ]
+  },
+  "linux": {
+    "icon": "build/icons",
+    "artifactName": "${productName}-${os}-${version}-${arch}.${ext}",
+    "target": [
+      "deb"
+    ],
+    "category": "Utility"
+  }
+}

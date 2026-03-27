@@ -1,0 +1,27 @@
+{
+  "openDevTools": false, // 是否打开浏览器调试工具
+  "openAppMenu": false, // 是否打开应用程序顶部菜单,显示file,edit那些
+  "tray": false,//是否显示拖盘，true开启，开启时，点击右上角关闭为最小化到拖盘
+  "windowsOption": {
+    "title": "学生管理系统xxx", // 软件顶部或左上角名称(会被 html中的 title标签覆盖)
+    "width": 980,// 软件窗口宽度
+    "height": 650,// 软件窗口高度
+    "minWidth": 400,// 软件窗口最小宽度
+    "minHeight": 300,// 软件窗口最小高度
+  },
+  "logger": {
+    "level": "ERROR", // 日志等级，支持 info error debug warn，默认是 info
+    "rotator": "day",  // day:按天切割 | none:无
+    "appLogName": "app.log",// 业务日志名
+    "coreLogName": "ee-core.log",// 框架核心日志名
+    "errorLogName": "error.log" // 错误日志名
+  },
+  "webman": {
+    "enable": true, // 是否开启webman，此项一定要打开
+    "hostname": "localhost", // 如果enable为true,并且此项是localhost/127.0.0.1，则会根据下面的配置自动启动webman服务，如果此项是ip地址，则相当于远程访问其他服务器的webman服务
+    "phpPath": "php/php80.exe", // php.exe绝对路径，确保放在 build\extraResources下,推荐使用webman官网静态php，具体版本只要和webman项目能匹配就行
+    "port": 8787, // webman监听的端口，值为webman项目下的config.php中的listen的端口
+    "projectPath": "webman", // webman项目目录，确保放在resources\extraResources下
+    "stdioIgnore": false // 是否关闭webman进程的日志,true为关闭日志输出，false为启用日志
+  }
+}
