@@ -3,7 +3,7 @@
   "openAppMenu": false,
   "tray": false,
   "windowsOption": {
-    "title": "Webman Admin",
+    "title": "Webman",
     "width": 980,
     "height": 650,
     "minWidth": 400,

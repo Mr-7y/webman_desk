@@ -1,7 +1,7 @@
 'use strict';
 const fs = require("fs");
 
-const settingPath = './setting.json';
+const settingPath = './build/extraResources/setting.json';
 let settingConfig = {
     windowsOption:{},
     logger:{},
