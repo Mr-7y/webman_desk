@@ -22,10 +22,6 @@
     {
       "from": "build/extraResources/",
       "to": "extraResources"
-    },
-    {
-      "from": "setting.json",
-      "to": "../setting.json"
     }
   ],
   "nsis": {
