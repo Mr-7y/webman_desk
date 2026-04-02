@@ -8,6 +8,8 @@ data/
 .vscode/launch.json
 public/electron/
 pnpm-lock.yaml
-build/extraResources/php
-build/extraResources/webman
+build/extraResources/php/**
+!build/extraResources/php/
+build/extraResources/webman/**
+!build/extraResources/webman/
 .history
