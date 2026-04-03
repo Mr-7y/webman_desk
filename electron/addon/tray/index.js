@@ -6,6 +6,7 @@ const Electron = require('ee-core/electron');
 const CoreWindow = require('ee-core/electron/window');
 const Conf = require('ee-core/config');
 const EE = require('ee-core/ee');
+const { execSync } = require("child_process");
 
 /**
  * 托盘插件
@@ -42,7 +43,11 @@ class TrayAddon {
       },
       {
         label: '退出',
-        click: function () {
+        click: async function () {
+          const pid = global.__WEBMAN_PHP_PROCESS__?.pid;
+          if (pid) {
+            await execSync(`taskkill /T /F /pid ${pid}`);
+          }
           CoreApp.appQuit();
         }
       }
@@ -59,7 +64,12 @@ class TrayAddon {
 
     // 实例化托盘
     this.tray = new Tray(iconPath);
-    this.tray.setToolTip(cfg.title);
+    this.tray.on('click', () => {
+      if (mainWindow) {
+        mainWindow.show();
+        mainWindow.focus(); 
+      }
+    });
     const contextMenu = Menu.buildFromTemplate(trayMenuTemplate);
     this.tray.setContextMenu(contextMenu);
   }

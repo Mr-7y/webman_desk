@@ -1,7 +1,7 @@
 {
   "openDevTools": true,
   "openAppMenu": false,
-  "tray": false,
+  "tray": true,
   "windowsOption": {
     "title": "Webman",
     "width": 980,

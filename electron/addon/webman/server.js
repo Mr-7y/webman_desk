@@ -67,7 +67,7 @@ class WebmanServer {
                         Log.info(`[addon:webmanServer] ${data}`);
                     });
                 }
-
+                global.__WEBMAN_PHP_PROCESS__ = this.phpProcess;
                 Log.info("[addon:webmanServer] create webman,pid=", this.phpProcess.pid);
 
                 // kill
