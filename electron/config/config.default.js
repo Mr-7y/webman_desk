@@ -31,7 +31,7 @@ module.exports = (appInfo) => {
      * 主窗口
      */
     config.windowsOption = {
-        title: settingConfig.windowsOption.title || 'webman admin electron',
+        title: settingConfig.windowsOption.title || 'webman electron',
         width: settingConfig.windowsOption.width || 980,
         height: settingConfig.windowsOption.height || 650,
         minWidth: settingConfig.windowsOption.minWidth || 400,
