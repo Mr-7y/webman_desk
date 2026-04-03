@@ -1,7 +1,7 @@
 {
-  "name": "webman-admin-electron",
+  "name": "webman-electron",
   "version": "0.0.1",
-  "description": "electron for webman admin,base on Electron-Egg",
+  "description": "electron for webman,base on Electron-Egg",
   "main": "main.js",
   "scripts": {
     "dev": "chcp 65001 && ee-bin dev --serve=electron",
@@ -34,22 +34,21 @@
     "build-lp-64": "electron-builder --config=./electron/config/builder.json -l=pacman --x64",
     "test": "set DEBUG=* && electron . --env=local"
   },
-  "repository": "https://github.com/Mr-ShiHuaYu/webman-admin-electron.git",
+  "repository": "",
   "keywords": [
     "Electron",
     "electron-egg",
     "ElectronEgg",
-    "webman",
-    "webman Admin"
+    "webman"
   ],
-  "author": "YuShiHua, Inc <974988176@qq.com>",
+  "author": "Mr.7y",
   "license": "MIT",
   "devDependencies": {
     "@electron/rebuild": "^3.3.0",
     "debug": "^4.3.3",
     "ee-bin": "^1.3.0",
     "electron": "^21.4.4",
-    "electron-builder": "^23.6.0",
+    "electron-builder": "^26.8.1",
     "eslint": "^5.13.0",
     "eslint-plugin-prettier": "^3.0.1",
     "nodemon": "^2.0.16"
