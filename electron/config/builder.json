@@ -1,6 +1,6 @@
 {
-  "productName": "webman-admin-electron",
-  "appId": "com.webman-admin-electron.ee",
+  "productName": "webman",
+  "appId": "com.webman-electron.ee",
   "copyright": "© 2025 ace hua Technology Co., Ltd.",
   "directories": {
     "output": "out"
