@@ -15,7 +15,6 @@
     "!electron/addon/autoUpdater/",
     "!electron/addon/chromeExtension/",
     "!electron/addon/javaServer/",
-    "!electron/addon/tray/",
     "!publicbak/"
   ],
   "extraResources": [
