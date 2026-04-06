@@ -1,6 +1,6 @@
 const {Application} = require('ee-core');
-const Log = require('ee-core/log');
 const Conf = require("ee-core/config");
+const { session } = require('electron');
 
 class Index extends Application {
     constructor() {
@@ -46,7 +46,19 @@ class Index extends Application {
                 if (webmanCfg.enable === false) {
                     return;
                 }
-
+                //只允许从客户端打开Webman服务端，其他请求都拒绝
+                session.defaultSession.webRequest.onBeforeSendHeaders((details, callback) => {
+                    if (details.url.startsWith(`http://${webmanCfg.hostname}:${webmanCfg.port}`)) {
+                        details.requestHeaders['X-Client-Secret'] = '8cAk8CtlmydHS2KFsppV63XDbs5zEBCt5TCAPMhguBaIiJU7hkQ3qw0VZ5iY2kIo';
+                        details.requestHeaders['User-Agent'] = 'MyApp-Electron/1.0';
+                    }
+                    callback({ requestHeaders: details.requestHeaders });
+                });
+                //php客户端代码
+                // $secret = $request -> header('X-Client-Secret');
+                // if ($secret !== '8cAk8CtlmydHS2KFsppV63XDbs5zEBCt5TCAPMhguBaIiJU7hkQ3qw0VZ5iY2kIo') {
+                //     return response('Direct browser access not allowed.', 403);
+                // }
                 win.loadURL(`http://${webmanCfg.hostname}:${webmanCfg.port}`);
             });
         }
